@@ -1,0 +1,17 @@
+{% import 'components/responsive-image.twig' as responsive_image %}
+<section class="mx-auto max-w-[1200px] px-6 py-16 lg:px-[72px]" data-component="slanted-image-hero">
+  <div class="grid items-center gap-10 {{ fields.image ? 'lg:grid-cols-[1.3fr_1fr]' : '' }}">
+    <div class="min-w-0 {{ fields.image_alignment == 'left' ? 'lg:order-2' : '' }}">
+      {% if fields.eyebrow %}<p class="body-14 mb-5 font-semibold text-ink-600"><span aria-hidden="true">/ </span>{{ fields.eyebrow }}</p>{% endif %}
+      <h1 class="h1">{{ fields.heading }}{% if fields.heading_highlight %} <span class="text-ink-400">{{ fields.heading_highlight }}</span>{% endif %}</h1>
+      {% if fields.supporting_text %}<p class="body-18 mt-6 max-w-2xl text-ink-600">{{ fields.supporting_text }}</p>{% endif %}
+      {% if fields.chips %}<ul class="mt-6 flex flex-wrap gap-2" role="list">{% for chip in fields.chips %}{% if chip.chip_label %}<li class="rounded-full bg-ink-200/70 px-4 py-2 body-14 font-medium">{{ chip.chip_label }}</li>{% endif %}{% endfor %}</ul>{% endif %}
+      {% if fields.cta_link.url or fields.secondary_cta.url %}<div class="mt-8 flex flex-wrap gap-4">{% for cta in [fields.cta_link,fields.secondary_cta] %}{% if cta.url %}{% include 'components/button.twig' with {href:cta.url,label:cta.title,target:cta.target,variant:'filled',size:'lg'} %}{% endif %}{% endfor %}</div>{% endif %}
+    </div>
+    {% if fields.image %}
+      <div class="overflow-hidden rounded-3xl {{ fields.image_alignment == 'left' ? 'lg:order-1' : '' }}" style="clip-path: polygon({{ fields.image_alignment == 'left' ? '0 0,100% 0,88% 100%,0 100%' : '12% 0,100% 0,100% 100%,0 100%' }});">
+        {{ responsive_image.tag(fields.image,{alt:fields.image.alt,class:'aspect-[4/3] w-full object-cover ' ~ (fields.image_position == 'top' ? 'object-top' : fields.image_position == 'bottom' ? 'object-bottom' : 'object-center'),sizes:'(min-width: 1024px) 40vw, 100vw'}) }}
+      </div>
+    {% endif %}
+  </div>
+</section>
