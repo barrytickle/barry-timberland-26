@@ -1,0 +1,20 @@
+{% import 'components/responsive-image.twig' as responsive_image %}
+<section class="mx-auto max-w-[1200px] px-6 py-12 lg:px-[72px]" data-component="client-reviews">
+  {% if fields.heading %}<h2 class="h3 mb-8">{{ fields.heading }}</h2>{% endif %}
+  <div class="space-y-6">
+  {% for review in fields.reviews %}
+    <article class="rounded-3xl border border-ink-200 p-6 sm:p-10">
+      {% if review.source %}<p class="mb-4 inline-flex rounded-full bg-ink-200/70 px-4 py-2 body-14 font-semibold">{% if review.source_link.url %}<a href="{{ review.source_link.url }}">{{ review.source }}</a>{% else %}{{ review.source }}{% endif %}</p>{% endif %}
+      {% if review.rating >= 1 and review.rating <= 5 %}<div class="mb-4 flex flex-wrap items-center gap-3"><span role="img" aria-label="{{ review.rating }} out of 5 stars" style="color:#b66b00;font-size:1.5rem;letter-spacing:.08em">{% for i in 1..5 %}{{ i <= review.rating ? '★' : '☆' }}{% endfor %}</span>{% if review.review_date %}<span class="body-14 text-ink-600">{{ review.review_date }}</span>{% endif %}</div>{% endif %}
+      <blockquote class="h4 text-ink">“{{ review.quote }}”</blockquote>
+      <div class="mt-8 flex flex-wrap items-center justify-between gap-6">
+        <div class="flex min-w-0 items-center gap-4">
+          {% if review.photo %}{{ responsive_image.tag(review.photo,{alt:'',class:'h-12 w-12 rounded-full object-cover',sizes:'48px'}) }}{% elseif review.initials %}<span aria-hidden="true" class="grid h-12 w-12 shrink-0 place-items-center rounded-full bg-ink-200 body-14 font-semibold">{{ review.initials }}</span>{% endif %}
+          <div><p class="body-16 font-semibold">{{ review.name }}</p>{% if review.role %}<p class="body-14 text-ink-600">{{ review.role }}</p>{% endif %}</div>
+        </div>
+        {% if review.project_link.url %}{% include 'components/button.twig' with {href:review.project_link.url,label:review.project_link.title,target:review.project_link.target,variant:'filled',size:'lg'} %}{% endif %}
+      </div>
+    </article>
+  {% endfor %}
+  </div>
+</section>
