@@ -3,7 +3,7 @@
   <div class="grid items-center gap-10 {{ fields.image ? 'lg:grid-cols-[1.3fr_1fr]' : '' }}">
     <div class="min-w-0 {{ fields.image_alignment == 'left' ? 'lg:order-2' : '' }}">
       {% if fields.eyebrow %}<p class="body-14 mb-5 font-semibold text-ink-600"><span aria-hidden="true">/ </span>{{ fields.eyebrow }}</p>{% endif %}
-      <h1 class="h1">{{ fields.heading }}{% if fields.heading_highlight %} <span class="text-ink-400">{{ fields.heading_highlight }}</span>{% endif %}</h1>
+      <h1 class="h3">{{ fields.heading }}{% if fields.heading_highlight %} <span class="text-ink-400">{{ fields.heading_highlight }}</span>{% endif %}</h1>
       {% if fields.supporting_text %}<p class="body-18 mt-6 max-w-2xl text-ink-600">{{ fields.supporting_text }}</p>{% endif %}
       {% if fields.chips %}<ul class="mt-6 flex flex-wrap gap-2" role="list">{% for chip in fields.chips %}{% if chip.chip_label %}<li class="rounded-full bg-ink-200/70 px-4 py-2 body-14 font-medium">{{ chip.chip_label }}</li>{% endif %}{% endfor %}</ul>{% endif %}
       {% if fields.cta_link.url or fields.secondary_cta.url %}<div class="mt-8 flex flex-wrap gap-4">{% for cta in [fields.cta_link,fields.secondary_cta] %}{% if cta.url %}{% include 'components/button.twig' with {href:cta.url,label:cta.title,target:cta.target,variant:'filled',size:'lg'} %}{% endif %}{% endfor %}</div>{% endif %}
