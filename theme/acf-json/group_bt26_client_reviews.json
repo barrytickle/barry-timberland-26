@@ -1,0 +1,191 @@
+{
+  "key": "group_bt26_client_reviews",
+  "title": "Client Reviews",
+  "fields": [
+    {
+      "key": "field_bt26_reviews_heading",
+      "name": "heading",
+      "label": "Section heading",
+      "type": "text",
+      "required": 0,
+      "conditional_logic": 0,
+      "wrapper": {
+        "width": "",
+        "class": "",
+        "id": ""
+      }
+    },
+    {
+      "key": "field_bt26_reviews_reviews",
+      "name": "reviews",
+      "label": "Reviews",
+      "type": "repeater",
+      "required": 0,
+      "conditional_logic": 0,
+      "wrapper": {
+        "width": "",
+        "class": "",
+        "id": ""
+      },
+      "layout": "block",
+      "button_label": "Add review",
+      "sub_fields": [
+        {
+          "key": "field_bt26_reviews_quote",
+          "name": "quote",
+          "label": "Review",
+          "type": "textarea",
+          "required": 1,
+          "conditional_logic": 0,
+          "wrapper": {
+            "width": "",
+            "class": "",
+            "id": ""
+          },
+          "rows": 4
+        },
+        {
+          "key": "field_bt26_reviews_name",
+          "name": "name",
+          "label": "Reviewer name",
+          "type": "text",
+          "required": 1,
+          "conditional_logic": 0,
+          "wrapper": {
+            "width": "",
+            "class": "",
+            "id": ""
+          }
+        },
+        {
+          "key": "field_bt26_reviews_role",
+          "name": "role",
+          "label": "Company / role",
+          "type": "text",
+          "required": 0,
+          "conditional_logic": 0,
+          "wrapper": {
+            "width": "",
+            "class": "",
+            "id": ""
+          }
+        },
+        {
+          "key": "field_bt26_reviews_initials",
+          "name": "initials",
+          "label": "Initials",
+          "type": "text",
+          "required": 0,
+          "conditional_logic": 0,
+          "wrapper": {
+            "width": "",
+            "class": "",
+            "id": ""
+          }
+        },
+        {
+          "key": "field_bt26_reviews_photo",
+          "name": "photo",
+          "label": "Photo",
+          "type": "image",
+          "required": 0,
+          "conditional_logic": 0,
+          "wrapper": {
+            "width": "",
+            "class": "",
+            "id": ""
+          },
+          "return_format": "array",
+          "preview_size": "thumbnail"
+        },
+        {
+          "key": "field_bt26_reviews_source",
+          "name": "source",
+          "label": "Source",
+          "type": "text",
+          "required": 0,
+          "conditional_logic": 0,
+          "wrapper": {
+            "width": "",
+            "class": "",
+            "id": ""
+          }
+        },
+        {
+          "key": "field_bt26_reviews_source_link",
+          "name": "source_link",
+          "label": "Original review link",
+          "type": "link",
+          "required": 0,
+          "conditional_logic": 0,
+          "wrapper": {
+            "width": "",
+            "class": "",
+            "id": ""
+          },
+          "return_format": "array"
+        },
+        {
+          "key": "field_bt26_reviews_rating",
+          "name": "rating",
+          "label": "Rating (0 = not rated)",
+          "type": "number",
+          "required": 0,
+          "conditional_logic": 0,
+          "wrapper": {
+            "width": "",
+            "class": "",
+            "id": ""
+          },
+          "min": 0,
+          "max": 5,
+          "step": 1,
+          "default_value": 0
+        },
+        {
+          "key": "field_bt26_reviews_review_date",
+          "name": "review_date",
+          "label": "Review date",
+          "type": "date_picker",
+          "required": 0,
+          "conditional_logic": 0,
+          "wrapper": {
+            "width": "",
+            "class": "",
+            "id": ""
+          },
+          "display_format": "j M Y",
+          "return_format": "j M Y"
+        },
+        {
+          "key": "field_bt26_reviews_project_link",
+          "name": "project_link",
+          "label": "Project link",
+          "type": "link",
+          "required": 0,
+          "conditional_logic": 0,
+          "wrapper": {
+            "width": "",
+            "class": "",
+            "id": ""
+          },
+          "return_format": "array"
+        }
+      ]
+    }
+  ],
+  "location": [
+    [
+      {
+        "param": "block",
+        "operator": "==",
+        "value": "acf/client-reviews"
+      }
+    ]
+  ],
+  "active": true,
+  "position": "normal",
+  "style": "default",
+  "label_placement": "top",
+  "show_in_rest": 0
+}
