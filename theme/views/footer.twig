@@ -94,7 +94,7 @@
 				<p class="body-18 mt-5 max-w-md text-ink-300">{{footer_tagline}}</p>
 			</div>
 
-			<div class="grid grid-cols-2 gap-x-8 gap-y-10 sm:grid-cols-3">
+			<div class="grid grid-cols-2 gap-x-8 gap-y-10 sm:grid-cols-2">
 				<nav aria-label="{{ explore_title }}">
 					<p class="body-14 mb-4 font-semibold uppercase tracking-wide text-ink-500">{{ explore_title }}</p>
 					<div class="flex flex-col items-start gap-3">
@@ -113,17 +113,7 @@
 					</div>
 				</nav>
 
-				{% if policy_links %}
-					<nav class="col-span-2 sm:col-span-1" aria-label="{{ policy_title }}">
-						<p class="body-14 mb-4 font-semibold uppercase tracking-wide text-ink-500">{{ policy_title }}</p>
-						<div class="flex flex-col items-start gap-3">
-							{% for item in policy_links %}
-								{% if item.url.url %}<a class="body-16 text-ink-300 transition hover:text-white" href="{{ item.url.url }}"{% if item.url.target %} target="{{ item.url.target }}"{% endif %}{% if item.url.target == '_blank' %} rel="noopener noreferrer"{% endif %}>{{ item.url.title }}</a>{% endif %}
-							{% endfor %}
-							<button class="body-16 text-ink-300 transition hover:text-white" type="button" data-cookie-settings>Cookie settings</button>
-						</div>
-					</nav>
-				{% endif %}
+
 			</div>
 		</div>
 
@@ -136,7 +126,13 @@
 			</div>
 		{% endif %}
 
-		<p class="mt-10 text-center body-14 text-ink-500">
+		{% if policy_links %}
+			<nav aria-label="{{ policy_title }}" class="mt-10 flex flex-wrap justify-center gap-x-5 gap-y-3">
+				{% for item in policy_links %}{% if item.url.url %}<a class="body-14 text-ink-300 hover:text-white" href="{{ item.url.url }}"{% if item.url.target == '_blank' %} target="_blank" rel="noopener noreferrer"{% endif %}>{{ item.url.title }}</a>{% endif %}{% endfor %}
+				<button class="body-14 text-ink-300 hover:text-white" type="button" data-cookie-settings>Cookie settings</button>
+			</nav>
+		{% endif %}
+		<p class="mt-6 text-center body-14 text-ink-500">
 			{{copyright_text}}
 		</p>
 	</div>
