@@ -1,0 +1,185 @@
+{
+  "key": "group_bt26_slanted_image_hero",
+  "title": "Slanted Image Hero",
+  "fields": [
+    {
+      "key": "field_bt26_slanted_eyebrow",
+      "name": "eyebrow",
+      "label": "Eyebrow",
+      "type": "text",
+      "required": 0,
+      "conditional_logic": 0,
+      "wrapper": {
+        "width": "",
+        "class": "",
+        "id": ""
+      }
+    },
+    {
+      "key": "field_bt26_slanted_heading",
+      "name": "heading",
+      "label": "Heading",
+      "type": "text",
+      "required": 1,
+      "conditional_logic": 0,
+      "wrapper": {
+        "width": "",
+        "class": "",
+        "id": ""
+      }
+    },
+    {
+      "key": "field_bt26_slanted_heading_highlight",
+      "name": "heading_highlight",
+      "label": "Heading highlight",
+      "type": "text",
+      "required": 0,
+      "conditional_logic": 0,
+      "wrapper": {
+        "width": "",
+        "class": "",
+        "id": ""
+      }
+    },
+    {
+      "key": "field_bt26_slanted_supporting_text",
+      "name": "supporting_text",
+      "label": "Supporting text",
+      "type": "textarea",
+      "required": 0,
+      "conditional_logic": 0,
+      "wrapper": {
+        "width": "",
+        "class": "",
+        "id": ""
+      },
+      "rows": 3
+    },
+    {
+      "key": "field_bt26_slanted_image",
+      "name": "image",
+      "label": "Image",
+      "type": "image",
+      "required": 0,
+      "conditional_logic": 0,
+      "wrapper": {
+        "width": "",
+        "class": "",
+        "id": ""
+      },
+      "return_format": "array",
+      "preview_size": "medium"
+    },
+    {
+      "key": "field_bt26_slanted_image_alignment",
+      "name": "image_alignment",
+      "label": "Image alignment",
+      "type": "select",
+      "required": 0,
+      "conditional_logic": 0,
+      "wrapper": {
+        "width": "",
+        "class": "",
+        "id": ""
+      },
+      "choices": {
+        "right": "Right",
+        "left": "Left"
+      },
+      "default_value": "right",
+      "return_format": "value"
+    },
+    {
+      "key": "field_bt26_slanted_image_position",
+      "name": "image_position",
+      "label": "Image position",
+      "type": "select",
+      "required": 0,
+      "conditional_logic": 0,
+      "wrapper": {
+        "width": "",
+        "class": "",
+        "id": ""
+      },
+      "choices": {
+        "center": "Centre",
+        "top": "Top",
+        "bottom": "Bottom"
+      },
+      "default_value": "center",
+      "return_format": "value"
+    },
+    {
+      "key": "field_bt26_slanted_chips",
+      "name": "chips",
+      "label": "Chips",
+      "type": "repeater",
+      "required": 0,
+      "conditional_logic": 0,
+      "wrapper": {
+        "width": "",
+        "class": "",
+        "id": ""
+      },
+      "layout": "table",
+      "button_label": "Add chip",
+      "sub_fields": [
+        {
+          "key": "field_bt26_slanted_chip_label",
+          "name": "chip_label",
+          "label": "Label",
+          "type": "text",
+          "required": 0,
+          "conditional_logic": 0,
+          "wrapper": {
+            "width": "",
+            "class": "",
+            "id": ""
+          }
+        }
+      ]
+    },
+    {
+      "key": "field_bt26_slanted_cta_link",
+      "name": "cta_link",
+      "label": "Primary CTA",
+      "type": "link",
+      "required": 0,
+      "conditional_logic": 0,
+      "wrapper": {
+        "width": "",
+        "class": "",
+        "id": ""
+      },
+      "return_format": "array"
+    },
+    {
+      "key": "field_bt26_slanted_secondary_cta",
+      "name": "secondary_cta",
+      "label": "Secondary CTA",
+      "type": "link",
+      "required": 0,
+      "conditional_logic": 0,
+      "wrapper": {
+        "width": "",
+        "class": "",
+        "id": ""
+      },
+      "return_format": "array"
+    }
+  ],
+  "location": [
+    [
+      {
+        "param": "block",
+        "operator": "==",
+        "value": "acf/slanted-image-hero"
+      }
+    ]
+  ],
+  "active": true,
+  "position": "normal",
+  "style": "default",
+  "label_placement": "top",
+  "show_in_rest": 0
+}

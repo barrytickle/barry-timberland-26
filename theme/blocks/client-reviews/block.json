@@ -1,0 +1,15 @@
+{
+  "apiVersion": 2,
+  "name": "acf/client-reviews",
+  "title": "Client Reviews",
+  "category": "testimonials",
+  "description": "Full-width review cards with optional ratings, source and project links.",
+  "acf": {
+    "mode": "preview",
+    "renderCallback": "acf_block_render_callback"
+  },
+  "supports": {
+    "align": false,
+    "jsx": false
+  }
+}

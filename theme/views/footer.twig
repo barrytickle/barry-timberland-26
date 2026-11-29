@@ -61,7 +61,7 @@
 	{% set item_url = item.url.url|default('') %}
 	{% set is_writing = '/insights' in item_url or '/journal' in item_url or '/blog' in item_url %}
 	{% set is_policy = '/privacy' in item_url or '/cookie' in item_url or '/terms' in item_url or '/policy' in item_url %}
-	{% if not is_writing and not is_policy %}
+	{% if not is_writing and not is_policy and item_url|trim("/") != site.url|trim("/") and not ("/services/" in item_url and item_url|trim("/") != (site.url ~ "/services")|trim("/")) %}
 		{% set explore_links = explore_links|merge([item]) %}
 	{% endif %}
 {% endfor %}
@@ -73,7 +73,8 @@
 {% set cta = options.cta_link|default({ url: site.url ~ '/contact/', title: 'Let’s Talk' }) %}
 
 <section class="mx-auto max-w-[1200px] px-6 py-16 lg:px-[72px]" data-component="cta-light">
-	<div class="rounded-3xl bg-ink-200/70 px-8 py-20 text-center">
+	<div class="relative isolate overflow-hidden rounded-3xl bg-ink-200/70 px-8 py-20 text-center">
+		{% if options.footer_cta_image.url %}<div aria-hidden="true" class="pointer-events-none absolute inset-x-0 bottom-0 -z-10 h-1/2" style="mask-image:linear-gradient(to bottom,transparent,black);opacity:.45"><img src="{{ options.footer_cta_image.url }}" alt="" loading="lazy" class="h-full w-full object-cover object-bottom"></div>{% endif %}
 		<h2 class="h2 mx-auto max-w-3xl">{{ heading }} <span class="text-ink-400">{{ heading_highlight }}</span></h2>
 		<div class="mt-10 flex justify-center">
 			{% include 'components/button.twig' with { href: cta.url, label: cta.title, target: cta.target, variant: 'filled', size: 'lg' } %}
@@ -86,14 +87,14 @@
 	<div class="mx-auto max-w-[1200px]">
 		<div class="grid gap-12 border-b border-ink-800 pb-14 lg:grid-cols-[1.1fr_2fr] lg:gap-20">
 			<div>
-				<span class="text-3xl font-semibold tracking-tightest">
+				<a href="{{ site.url }}" class="text-3xl font-semibold tracking-tightest">
 					<span class="text-ink-500">{{logo_text_highlight}}</span>{{logo_text}}
-				</span>
+				</a>
 
 				<p class="body-18 mt-5 max-w-md text-ink-300">{{footer_tagline}}</p>
 			</div>
 
-			<div class="grid grid-cols-2 gap-x-8 gap-y-10 sm:grid-cols-3">
+			<div class="grid grid-cols-2 gap-x-8 gap-y-10 sm:grid-cols-2">
 				<nav aria-label="{{ explore_title }}">
 					<p class="body-14 mb-4 font-semibold uppercase tracking-wide text-ink-500">{{ explore_title }}</p>
 					<div class="flex flex-col items-start gap-3">
@@ -112,17 +113,7 @@
 					</div>
 				</nav>
 
-				{% if policy_links %}
-					<nav class="col-span-2 sm:col-span-1" aria-label="{{ policy_title }}">
-						<p class="body-14 mb-4 font-semibold uppercase tracking-wide text-ink-500">{{ policy_title }}</p>
-						<div class="flex flex-col items-start gap-3">
-							{% for item in policy_links %}
-								{% if item.url.url %}<a class="body-16 text-ink-300 transition hover:text-white" href="{{ item.url.url }}"{% if item.url.target %} target="{{ item.url.target }}"{% endif %}{% if item.url.target == '_blank' %} rel="noopener noreferrer"{% endif %}>{{ item.url.title }}</a>{% endif %}
-							{% endfor %}
-							<button class="body-16 text-ink-300 transition hover:text-white" type="button" data-cookie-settings>Cookie settings</button>
-						</div>
-					</nav>
-				{% endif %}
+
 			</div>
 		</div>
 
@@ -135,7 +126,13 @@
 			</div>
 		{% endif %}
 
-		<p class="mt-10 text-center body-14 text-ink-500">
+		{% if policy_links %}
+			<nav aria-label="{{ policy_title }}" class="mt-10 flex flex-wrap justify-center gap-x-5 gap-y-3">
+				{% for item in policy_links %}{% if item.url.url %}<a class="body-14 text-ink-300 hover:text-white" href="{{ item.url.url }}"{% if item.url.target == '_blank' %} target="_blank" rel="noopener noreferrer"{% endif %}>{{ item.url.title }}</a>{% endif %}{% endfor %}
+				<button class="body-14 text-ink-300 hover:text-white" type="button" data-cookie-settings>Cookie settings</button>
+			</nav>
+		{% endif %}
+		<p class="mt-6 text-center body-14 text-ink-500">
 			{{copyright_text}}
 		</p>
 	</div>
