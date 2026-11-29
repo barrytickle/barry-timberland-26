@@ -1,0 +1,15 @@
+{
+  "apiVersion": 2,
+  "name": "acf/slanted-image-hero",
+  "title": "Slanted Image Hero",
+  "category": "heroes",
+  "description": "Editorial split hero with angled image and optional chips.",
+  "acf": {
+    "mode": "preview",
+    "renderCallback": "acf_block_render_callback"
+  },
+  "supports": {
+    "align": false,
+    "jsx": false
+  }
+}
