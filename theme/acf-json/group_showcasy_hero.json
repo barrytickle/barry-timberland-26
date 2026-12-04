@@ -79,6 +79,22 @@
             "return_format": "array"
         },
         {
+            "key": "field_showcasy_hero_secondary_cta",
+            "label": "Secondary CTA Link",
+            "name": "secondary_cta_link",
+            "aria-label": "",
+            "type": "link",
+            "instructions": "Optional outlined button displayed alongside the primary CTA.",
+            "required": 0,
+            "conditional_logic": 0,
+            "wrapper": {
+                "width": "",
+                "class": "",
+                "id": ""
+            },
+            "return_format": "array"
+        },
+        {
             "key": "field_showcasy_hero_supporting_text",
             "label": "Supporting Text",
             "name": "supporting_text",
@@ -182,5 +198,5 @@
     "acfe_form": 0,
     "acfe_meta": "",
     "acfe_note": "",
-    "modified": 1786212600
+    "modified": 1796343145
 }
