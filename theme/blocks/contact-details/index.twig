@@ -10,6 +10,9 @@
 {% set form_attribute = fields.form_attribute %}
 {% set service_options = fields.service_options %}
 {% set budget_options = fields.budget_options %}
+{% set selected_services = {'mini-audit': 'Website Mini Audit (£50)', 'health-check': 'Website Health Check (£95)', 'starter-website': 'Starter Website (from £495)', 'website-improvements': 'Website Improvements (from £150)'} %}
+{% set selected_key = function('filter_input', 1, 'service') %}
+{% set selected_service = selected_key in selected_services|keys ? selected_services[selected_key] : '' %}
 
 <section class="mx-auto max-w-[1200px] px-6 py-12 lg:px-[72px]" data-component="contact-details">
 	<div class="grid gap-14 lg:grid-cols-[1.3fr_0.7fr]">
@@ -22,9 +25,10 @@
 			{% if budget_options %}
 				<div class="mb-8">{% include 'components/chip-field.twig' with { legend: 'Budget range', name: 'budget', type: 'radio', options: budget_options|map(o => { value: o.label, label: o.label }) } %}</div>
 			{% endif %}
-			{% include 'components/form-field.twig' with { label: 'Message', name: 'message', type: 'textarea', placeholder: 'Tell me about your project…', rows: 4 } %}
+			{% if selected_service %}<p class="body-16 mb-4 font-semibold">Selected service: {{ selected_service|e }}</p>{% endif %}
+			{% include 'components/form-field.twig' with { label: 'Message', name: 'message', type: 'textarea', placeholder: 'Tell me about your project…', rows: 4, value: selected_service ? 'I’m interested in ' ~ selected_service ~ '. ' : '' } %}
 			<button class="group inline-flex items-center gap-3 rounded-full bg-ink px-8 py-5 body-18 font-semibold text-white transition duration-200 hover:bg-ink-800" type="submit">
-				{{ submit_label }}
+				{{ submit_label|default('Send enquiry') }}
 				<svg class="h-5 w-5 transition duration-200 group-hover:translate-x-0.5" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewBox="0 0 24 24"><path d="M5 12h14"></path><path d="m13 6 6 6-6 6"></path></svg>
 			</button>
 		</form>
