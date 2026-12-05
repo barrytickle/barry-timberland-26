@@ -1346,6 +1346,25 @@ class Timberland extends Timber\Site {
 
 new Timberland();
 
+/**
+ * The service CPT registers "service" as a public query variable. Preserve
+ * existing pricing enquiry links without letting that variable change the
+ * contact page's main WordPress query.
+ */
+add_filter( 'request', static function ( $vars ) {
+	$path = wp_parse_url( $_SERVER['REQUEST_URI'] ?? '', PHP_URL_PATH );
+	$contact_path = wp_parse_url( home_url( '/contact-me/' ), PHP_URL_PATH );
+
+	if ( ! is_string( $path ) || untrailingslashit( $path ) !== untrailingslashit( $contact_path ) || ! isset( $_GET['service'] ) ) {
+		return $vars;
+	}
+
+	unset( $vars['service'], $vars['post_type'], $vars['name'] );
+	$vars['pagename'] = 'contact-me';
+	return $vars;
+} );
+
+
 /** Load the latest three published Insights into the reusable Insights Group. */
 function timberland_prepare_insights_group_fields( $fields ) {
 	$insights = get_posts(
