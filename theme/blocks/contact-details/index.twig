@@ -11,7 +11,8 @@
 {% set service_options = fields.service_options %}
 {% set budget_options = fields.budget_options %}
 {% set selected_services = {'mini-audit': 'Website Mini Audit (£50)', 'health-check': 'Website Health Check (£95)', 'starter-website': 'Starter Website (from £495)', 'website-improvements': 'Website Improvements (from £150)'} %}
-{% set selected_service = selected_services[function('sanitize_key', function('wp_unslash', function('filter_input', 1, 'service')|default('')))]|default('') %}
+{% set selected_key = function('filter_input', 1, 'service') %}
+{% set selected_service = selected_key in selected_services|keys ? selected_services[selected_key] : '' %}
 
 <section class="mx-auto max-w-[1200px] px-6 py-12 lg:px-[72px]" data-component="contact-details">
 	<div class="grid gap-14 lg:grid-cols-[1.3fr_0.7fr]">
