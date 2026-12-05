@@ -201,6 +201,52 @@
 
 			<script>
 				(function () {
+					var packages = ['mini-audit', 'health-check', 'starter-website', 'website-improvements'];
+					function track(name, params) {
+						try {
+							if (window.localStorage.getItem('bt_cookie_consent_v1') === 'analytics' && typeof window.gtag === 'function') {
+								window.gtag('event', name, params);
+							}
+						} catch (error) { /* Analytics must not interfere with the enquiry. */ }
+					}
+					function packageFrom(url) {
+						var key = new URL(url, window.location.href).searchParams.get('service');
+						return packages.indexOf(key) !== -1 ? key : 'general';
+					}
+					document.addEventListener('click', function (event) {
+						var link = event.target.closest('a[href]');
+						if (!link) return;
+						try {
+							var url = new URL(link.href);
+							if (url.origin === window.location.origin && url.pathname.replace(/\/$/, '') === '/contact-me' && packages.indexOf(url.searchParams.get('service')) !== -1) {
+								track('pricing_package_click', { service_package: packageFrom(url.href) });
+							}
+						} catch (error) { /* Ignore invalid links. */ }
+					});
+					var form = document.querySelector('[data-component="contact-details"] form[data-form-relay]');
+					if (!form) return;
+					var started = false;
+					var packageKey = packageFrom(window.location.href);
+					form.addEventListener('input', function () {
+						if (started) return;
+						started = true;
+						track('enquiry_form_start', { service_package: packageKey });
+					});
+					var successful = form.classList.contains('form-relay-submitted');
+					new MutationObserver(function () {
+						var current = form.classList.contains('form-relay-submitted');
+						if (current && !successful) {
+							track('generate_lead', { service_package: packageKey });
+							started = false;
+						}
+						successful = current;
+					}).observe(form, { attributes: true, attributeFilter: ['class'] });
+				})();
+			</script>
+
+
+			<script>
+				(function () {
 					var consentKey = 'bt_cookie_consent_v1';
 					var analyticsConsent = 'analytics';
 					var essentialConsent = 'essential';
