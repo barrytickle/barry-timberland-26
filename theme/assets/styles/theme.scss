@@ -1278,3 +1278,41 @@ html[data-dark-theme] body.home #main > section[aria-labelledby="home-help-headi
     transition: none;
   }
 }
+
+
+/* Responsive homepage shell. Keep reading widths and inner-page containers unchanged.
+   The existing utility classes also occur in saved WordPress blocks, so scope
+   the override to the homepage's outer sections and shared chrome. */
+body.home {
+  --home-container-width: 1200px;
+  --home-container-gutter: 24px;
+}
+@media (min-width: 1024px) {
+  body.home { --home-container-gutter: 40px; }
+}
+@media (min-width: 1440px) {
+  body.home {
+    --home-container-width: 1440px;
+    --home-container-gutter: 48px;
+  }
+}
+@media (min-width: 2200px) {
+  body.home { --home-container-width: 1600px; }
+}
+body.home #main > [class~="max-w-[1200px]"],
+body.home [data-component="navbar"] > [class~="max-w-[1200px]"],
+body.home [data-component="cta-light"][class~="max-w-[1200px]"] {
+  box-sizing: border-box;
+  max-width: var(--home-container-width);
+  padding-inline: var(--home-container-gutter);
+}
+body.home [data-component="footer"] {
+  padding-inline: var(--home-container-gutter);
+}
+body.home [data-component="footer"] > [class~="max-w-[1200px]"] {
+  max-width: calc(var(--home-container-width) - 2 * var(--home-container-gutter));
+}
+/* Let the larger hero shell determine wrapping, without stretching prose. */
+body.home #main > [data-component="hero"] > h1 {
+  max-width: 100%;
+}
