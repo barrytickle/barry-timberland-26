@@ -19,7 +19,12 @@
 	</div>
 {% endmacro %}
 
-<section class="mx-auto max-w-[1200px] px-6 py-16 lg:px-[72px]" data-component="testimonial-carousel">
+<style>
+[data-component="testimonial-carousel"]{background:#f8f7f2;padding-top:clamp(5rem,8vw,8rem);padding-bottom:clamp(5rem,8vw,8rem)}
+[data-component="testimonial-carousel"] .bt-testimonial-heading{text-align:center;font-size:clamp(2.5rem,5vw,4.7rem);font-weight:800;line-height:1.05;letter-spacing:-.055em;margin-bottom:2.5rem}
+[data-component="testimonial-carousel"] blockquote{background:white;padding:clamp(1.75rem,4vw,3.5rem);border-radius:20px;box-shadow:0 12px 38px rgba(24,47,50,.05)}
+</style>
+<section class="px-6 lg:px-[72px]" data-component="testimonial-carousel"><div class="mx-auto max-w-[1200px]"><h2 class="bt-testimonial-heading">Kind words from clients</h2>
 	{% if testimonials|length <= 1 %}
 		<div class="text-center">
 			{% if testimonials|length %}{{ _self.person(testimonials[0]) }}{% endif %}
@@ -34,5 +39,5 @@
 			<div class="swiper-pagination mt-10 static"></div>
 		</div>
 	{% endif %}
-</section>
-{% endif %}
+</div></section>
+{% endif %>
