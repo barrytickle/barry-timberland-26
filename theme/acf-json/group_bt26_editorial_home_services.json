@@ -1,0 +1,70 @@
+{
+  "key": "group_bt26_editorial_home_services",
+  "title": "Editorial Homepage Services",
+  "fields": [
+    {
+      "key": "field_bt26_editorial_home_services_eyebrow",
+      "label": "Eyebrow",
+      "name": "eyebrow",
+      "type": "text"
+    },
+    {
+      "key": "field_bt26_editorial_home_services_heading",
+      "label": "Heading",
+      "name": "heading",
+      "type": "text"
+    },
+    {
+      "key": "field_bt26_editorial_home_services_services",
+      "label": "Services",
+      "name": "services",
+      "type": "repeater",
+      "layout": "block",
+      "button_label": "Add service",
+      "sub_fields": [
+        {
+          "key": "field_bt26_edservices_item_title",
+          "label": "Title",
+          "name": "title",
+          "type": "text"
+        },
+        {
+          "key": "field_bt26_edservices_item_price",
+          "label": "Price",
+          "name": "price",
+          "type": "text"
+        },
+        {
+          "key": "field_bt26_edservices_item_description",
+          "label": "Description",
+          "name": "description",
+          "type": "textarea"
+        },
+        {
+          "key": "field_bt26_edservices_item_image",
+          "label": "Image",
+          "name": "image",
+          "type": "image",
+          "return_format": "array"
+        },
+        {
+          "key": "field_bt26_edservices_item_link",
+          "label": "Link",
+          "name": "link",
+          "type": "link",
+          "return_format": "array"
+        }
+      ]
+    }
+  ],
+  "location": [
+    [
+      {
+        "param": "block",
+        "operator": "==",
+        "value": "acf/editorial-home-services"
+      }
+    ]
+  ],
+  "active": true
+}
