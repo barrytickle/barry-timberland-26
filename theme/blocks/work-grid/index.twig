@@ -14,11 +14,12 @@
 
 {% if is_front_page() %}
 <style>
-[data-component="work-grid"]{padding-top:clamp(5rem,9vw,9rem);padding-bottom:clamp(5rem,9vw,9rem)}
-[data-component="work-grid"] [data-component="section-header"] h2{font-size:clamp(3.3rem,8vw,7.5rem);line-height:.98;letter-spacing:-.065em;font-weight:750}
-[data-component="work-grid"] [data-component="section-header"]{align-items:end;margin-bottom:3.5rem}
-[data-component="work-grid"] [data-component="work-card"] img{filter:none;transition:transform .5s ease}
-[data-component="work-grid"] [data-component="work-card"]:hover img{transform:scale(1.025)}
+[data-component="work-grid"]{padding-top:clamp(5rem,9vw,8rem);padding-bottom:clamp(5rem,9vw,8rem)}
+[data-component="work-grid"] [data-component="section-header"]{margin-bottom:2.5rem;align-items:end}
+[data-component="work-grid"] [data-component="section-header"] h2{font-size:clamp(2.8rem,5.2vw,5rem);font-weight:800;line-height:1.03;letter-spacing:-.055em}
+[data-component="work-grid"] [data-component="work-card"]{border-radius:20px;overflow:hidden}
+[data-component="work-grid"] [data-component="work-card"] img{filter:none;transition:transform .45s ease}
+[data-component="work-grid"] [data-component="work-card"]:hover img{transform:scale(1.035)}
 </style>
 {% endif %}
 <section class="mx-auto max-w-[1200px] px-6 py-8 lg:px-[72px]" data-component="work-grid">
@@ -43,7 +44,7 @@
 		</div>
 	{% endif %}
 
-	<div class="grid gap-x-8 gap-y-14 sm:grid-cols-2">
+	<div class="grid gap-x-6 gap-y-12 sm:grid-cols-2">
 		{% for project in projects %}
 			{% set category = project.terms('project_category')|first %}
 			{% include 'components/work-card.twig' with { title: project.title, category: category ? category.name : '', href: project.link, image: project.thumbnail, mockup: mockup, description: project.post_excerpt } %}
