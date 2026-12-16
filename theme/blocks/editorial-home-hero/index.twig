@@ -3,6 +3,12 @@
 {% set highlight = fields.heading_highlight|default('for businesses across the UK.') %}
 {% set description = fields.description|default('Based in Oswestry, Shropshire. I build and improve WordPress websites with a focus on turning visitors into customers.') %}
 {% set photo = fields.photo %}
+<style>
+[data-component="editorial-home-hero"] .bt-hero-art{position:relative;isolation:isolate;min-height:350px;padding:1.5rem 0 1.5rem 1.5rem}
+[data-component="editorial-home-hero"] .bt-hero-art::before{content:"";position:absolute;inset:2% 5% 5% 0;border-radius:46% 54% 61% 39% / 44% 38% 62% 56%;background:#e8e7e2;transform:rotate(-9deg);z-index:-1}
+[data-component="editorial-home-hero"] .bt-hero-art__image{clip-path:polygon(8% 0,100% 0,100% 80%,82% 100%,0 100%,0 14%);border-radius:34% 6% 28% 7%;filter:none}
+@media(max-width:767px){[data-component="editorial-home-hero"] .bt-hero-art{min-height:0;padding:1rem 0 1rem 1rem}}
+</style>
 <section class="mx-auto max-w-[1200px] px-6 py-16 lg:px-[72px] lg:py-28" data-component="editorial-home-hero">
   <div class="grid gap-12 lg:grid-cols-[minmax(0,1.1fr)_minmax(0,.9fr)] lg:items-center lg:gap-16">
     <div>
@@ -19,9 +25,9 @@
       </div>
     </div>
     {% if photo %}
-      <figure class="m-0 overflow-hidden rounded-[18px] bg-muted">
+      <figure class="bt-hero-art m-0">
         {% if photo.url %}
-          <img src="{{ photo.url|e('html_attr') }}" alt="{{ photo.alt|default('Barry Tickle')|e('html_attr') }}" class="block aspect-[4/5] h-full w-full object-cover" loading="eager" fetchpriority="high" decoding="async">
+          <img src="{{ photo.url|e('html_attr') }}" alt="{{ photo.alt|default('Barry Tickle')|e('html_attr') }}" class="bt-hero-art__image block aspect-[4/5] h-full w-full object-cover" loading="eager" fetchpriority="high" decoding="async">
         {% endif %}
       </figure>
     {% endif %}
