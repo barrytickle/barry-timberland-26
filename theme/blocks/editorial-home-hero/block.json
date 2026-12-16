@@ -1,0 +1,15 @@
+{
+  "apiVersion": 2,
+  "name": "acf/editorial-home-hero",
+  "title": "Editorial Homepage Hero",
+  "description": "Editable monochrome editorial homepage section",
+  "category": "heroes",
+  "acf": {
+    "mode": "preview",
+    "renderCallback": "acf_block_render_callback"
+  },
+  "supports": {
+    "align": false,
+    "jsx": false
+  }
+}

@@ -1,0 +1,29 @@
+{% set eyebrow = fields.eyebrow|default('Barry Tickle · Independent web specialist') %}
+{% set heading = fields.heading|default('Web design & development') %}
+{% set highlight = fields.heading_highlight|default('for businesses across the UK.') %}
+{% set description = fields.description|default('Based in Oswestry, Shropshire. I build and improve WordPress websites with a focus on turning visitors into customers.') %}
+{% set photo = fields.photo %}
+<section class="mx-auto max-w-[1200px] px-6 py-16 lg:px-[72px] lg:py-28" data-component="editorial-home-hero">
+  <div class="grid gap-12 lg:grid-cols-[minmax(0,1.1fr)_minmax(0,.9fr)] lg:items-center lg:gap-16">
+    <div>
+      <p class="body-16 mb-7 text-ink-600">{{ eyebrow|e }}</p>
+      <h1 class="h1 leading-[1.06] tracking-[-.04em]">{{ heading|e }} <span class="text-ink-400">{{ highlight|e }}</span></h1>
+      <p class="body-18 mt-8 max-w-xl text-ink-600">{{ description|e }}</p>
+      <div class="mt-9 flex flex-wrap gap-3">
+        {% if fields.primary_cta.url %}
+          {% include 'components/button.twig' with { href: fields.primary_cta.url, label: fields.primary_cta.title, target: fields.primary_cta.target, variant: 'filled', size: 'lg' } %}
+        {% endif %}
+        {% if fields.secondary_cta.url %}
+          {% include 'components/button.twig' with { href: fields.secondary_cta.url, label: fields.secondary_cta.title, target: fields.secondary_cta.target, variant: 'outlined', size: 'lg' } %}
+        {% endif %}
+      </div>
+    </div>
+    {% if photo %}
+      <figure class="m-0 overflow-hidden rounded-[18px] bg-muted">
+        {% if photo.url %}
+          <img src="{{ photo.url|e('html_attr') }}" alt="{{ photo.alt|default('Barry Tickle')|e('html_attr') }}" class="block aspect-[4/5] h-full w-full object-cover" loading="eager" fetchpriority="high" decoding="async">
+        {% endif %}
+      </figure>
+    {% endif %}
+  </div>
+</section>

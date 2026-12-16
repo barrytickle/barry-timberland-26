@@ -1,0 +1,63 @@
+{
+  "key": "group_bt26_editorial_home_hero",
+  "title": "Editorial Homepage Hero",
+  "fields": [
+    {
+      "key": "field_bt26_editorial_home_hero_eyebrow",
+      "label": "Eyebrow",
+      "name": "eyebrow",
+      "type": "text"
+    },
+    {
+      "key": "field_bt26_editorial_home_hero_heading",
+      "label": "Heading",
+      "name": "heading",
+      "type": "text"
+    },
+    {
+      "key": "field_bt26_editorial_home_hero_heading_highlight",
+      "label": "Heading Highlight",
+      "name": "heading_highlight",
+      "type": "text"
+    },
+    {
+      "key": "field_bt26_editorial_home_hero_description",
+      "label": "Description",
+      "name": "description",
+      "type": "textarea",
+      "rows": 3
+    },
+    {
+      "key": "field_bt26_editorial_home_hero_photo",
+      "label": "Photo",
+      "name": "photo",
+      "type": "image",
+      "return_format": "array",
+      "preview_size": "medium"
+    },
+    {
+      "key": "field_bt26_editorial_home_hero_primary_cta",
+      "label": "Primary Cta",
+      "name": "primary_cta",
+      "type": "link",
+      "return_format": "array"
+    },
+    {
+      "key": "field_bt26_editorial_home_hero_secondary_cta",
+      "label": "Secondary Cta",
+      "name": "secondary_cta",
+      "type": "link",
+      "return_format": "array"
+    }
+  ],
+  "location": [
+    [
+      {
+        "param": "block",
+        "operator": "==",
+        "value": "acf/editorial-home-hero"
+      }
+    ]
+  ],
+  "active": true
+}
