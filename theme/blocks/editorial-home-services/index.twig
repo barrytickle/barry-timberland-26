@@ -1,0 +1,26 @@
+{% set services = fields.services %}
+<section class="mx-auto max-w-[1200px] px-6 py-20 lg:px-[72px] lg:py-28" data-component="editorial-home-services">
+  <p class="body-14 mb-5 uppercase tracking-[.12em] text-ink-600">{{ fields.eyebrow|default('Design · Development · Optimisation')|e }}</p>
+  <h2 class="h3 mb-12">{{ fields.heading|default('How can I help you?')|e }}</h2>
+  <div class="border-t border-ink-300">
+    {% for service in services %}
+      <details class="group border-b border-ink-300" {% if loop.first %}open{% endif %}>
+        <summary class="grid cursor-pointer list-none grid-cols-[2rem_minmax(0,1fr)_2.5rem] items-center gap-4 py-7 marker:content-none md:grid-cols-[2rem_minmax(0,1fr)_auto_2.5rem]">
+          <span class="body-14 text-ink-500">{{ '%02d'|format(loop.index) }}</span>
+          <span class="h5">{{ service.title|e }}</span>
+          <span class="body-14 col-start-2 text-ink-500 md:col-auto">{{ service.price|e }}</span>
+          <span aria-hidden="true" class="grid h-10 w-10 place-items-center rounded-full border border-ink-300 text-xl group-open:rotate-45 transition-transform">+</span>
+        </summary>
+        <div class="grid gap-7 pb-9 md:grid-cols-2 md:items-center md:gap-12">
+          {% if service.image.url %}
+            <img src="{{ service.image.url|e('html_attr') }}" alt="{{ service.image.alt|default('')|e('html_attr') }}" loading="lazy" class="aspect-[16/10] w-full rounded-xl object-cover">
+          {% endif %}
+          <div>
+            <p class="body-18 text-ink-600">{{ service.description|e }}</p>
+            {% if service.link.url %}<a href="{{ service.link.url|e('html_attr') }}" class="body-16 mt-6 inline-block font-semibold underline underline-offset-4">{{ service.link.title|e }} ↗</a>{% endif %}
+          </div>
+        </div>
+      </details>
+    {% endfor %}
+  </div>
+</section>
