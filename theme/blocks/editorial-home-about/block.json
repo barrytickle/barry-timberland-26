@@ -1,0 +1,15 @@
+{
+  "apiVersion": 2,
+  "name": "acf/editorial-home-about",
+  "title": "Editorial Homepage About",
+  "description": "Bold editable about section",
+  "category": "content-about",
+  "acf": {
+    "mode": "preview",
+    "renderCallback": "acf_block_render_callback"
+  },
+  "supports": {
+    "align": false,
+    "jsx": false
+  }
+}
