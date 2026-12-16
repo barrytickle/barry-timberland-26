@@ -2,33 +2,22 @@
 {% set heading = fields.heading|default('Hi, I’m Barry.') %}
 {% set intro = fields.intro|default('I’m an independent web designer and developer based in Oswestry, combining over 10 years of development experience with conversion optimisation.') %}
 {% set statement = fields.statement|default('Good design gets attention. Good development makes it work.') %}
+<section data-component="editorial-home-about" class="mx-auto max-w-[1200px] px-6 py-20 lg:px-[72px] lg:py-28" aria-labelledby="editorial-about-title">
 <style>
-.bt-binjan-about{padding-top:clamp(5rem,9vw,9rem);padding-bottom:clamp(5rem,9vw,9rem)}
-.bt-binjan-about .bt-about-grid{display:grid;grid-template-columns:.9fr 1.1fr;gap:clamp(2rem,7vw,7rem);align-items:center}
-.bt-binjan-about .bt-about-heading{font-size:clamp(2.8rem,5vw,5rem);line-height:1.04;letter-spacing:-.06em;font-weight:800;margin-bottom:1.5rem}
-.bt-binjan-about .bt-about-statement{font-size:clamp(1.25rem,2vw,1.7rem);font-weight:700;line-height:1.35;max-width:580px}
-.bt-binjan-about .bt-about-cards{display:grid;gap:1rem}
-.bt-binjan-about .bt-about-card{display:flex;align-items:center;gap:1.25rem;padding:1.4rem 1.5rem;background:#faf9f5;border:1px solid #eceae4;border-radius:15px}
-.bt-binjan-about .bt-about-icon{width:3.25rem;height:3.25rem;border-radius:50%;display:grid;place-items:center;background:#257b6c;color:white;font-weight:700;flex-shrink:0}
-.bt-binjan-about .bt-about-card:nth-child(2) .bt-about-icon{background:#edb947;color:#182f32}
-.bt-binjan-about .bt-about-card:nth-child(3) .bt-about-icon{background:#e97a55;color:white}
-.bt-binjan-about .bt-about-card strong{font-size:1.15rem}
-.bt-binjan-about .bt-about-link{display:inline-block;margin-top:1.5rem;border-bottom:2px solid #287b6c;padding-bottom:.35rem;font-weight:700}
-@media(max-width:767px){.bt-binjan-about .bt-about-grid{grid-template-columns:1fr}}
+[data-component="editorial-home-about"] .bt-about-shell{border-top:1px solid #c9c9c5;border-bottom:1px solid #c9c9c5;padding:clamp(2.5rem,6vw,6rem) 0}
+[data-component="editorial-home-about"] .bt-about-heading{font-size:clamp(4.2rem,11vw,10rem);font-weight:800;line-height:.85;letter-spacing:-.085em;max-width:950px;margin:1.5rem 0 3.5rem}
+[data-component="editorial-home-about"] .bt-about-statement{font-size:clamp(1.9rem,4.4vw,4rem);line-height:1.1;letter-spacing:-.05em;font-weight:700;max-width:700px}
+[data-component="editorial-home-about"] .bt-about-copy{max-width:420px}
+[data-component="editorial-home-about"] .bt-about-link{display:inline-flex;gap:.8rem;align-items:center;border-bottom:2px solid currentColor;padding-bottom:.45rem;font-weight:700;margin-top:1.5rem}
 </style>
-<section class="bt-binjan-about mx-auto max-w-[1200px] px-6 lg:px-[72px]" data-component="editorial-home-about" aria-labelledby="editorial-about-title">
-<div class="bt-about-grid">
-<div class="bt-about-cards" aria-label="Areas I can help with">
-<div class="bt-about-card"><span class="bt-about-icon" aria-hidden="true">01</span><div><strong>Website design</strong><p class="body-14 text-ink-600">Thoughtful, practical websites</p></div></div>
-<div class="bt-about-card"><span class="bt-about-icon" aria-hidden="true">02</span><div><strong>Development</strong><p class="body-14 text-ink-600">WordPress and technical solutions</p></div></div>
-<div class="bt-about-card"><span class="bt-about-icon" aria-hidden="true">03</span><div><strong>Optimisation</strong><p class="body-14 text-ink-600">Making websites work harder</p></div></div>
-</div>
-<div>
-<p class="body-14 uppercase tracking-[.12em] text-ink-600 mb-5">{{ eyebrow|e }}</p>
-<h2 id="editorial-about-title" class="bt-about-heading">What can I help with?</h2>
-<p class="bt-about-statement">{{ statement|e }}</p>
-<p class="body-18 text-ink-600 mt-6">{{ intro|e }}</p>
-{% if fields.cta.url %}<a class="bt-about-link body-16" href="{{ fields.cta.url|e('html_attr') }}">{{ fields.cta.title|e }} ↗</a>{% endif %}
-</div>
+<div class="bt-about-shell">
+  <p class="body-14 uppercase tracking-[.12em] text-ink-600">{{ eyebrow|e }}</p>
+  <h2 id="editorial-about-title" class="bt-about-heading">{{ heading|e }}</h2>
+  <div class="grid gap-10 lg:grid-cols-[1.2fr_.8fr] lg:gap-20">
+    <p class="bt-about-statement">{{ statement|e }}</p>
+    <div class="bt-about-copy"><p class="body-18 text-ink-600">{{ intro|e }}</p>
+      {% if fields.cta.url %}<a class="bt-about-link body-16" href="{{ fields.cta.url|e('html_attr') }}">{{ fields.cta.title|e }} <span aria-hidden="true">↗</span></a>{% endif %}
+    </div>
+  </div>
 </div>
 </section>
