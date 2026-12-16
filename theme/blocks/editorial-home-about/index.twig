@@ -1,0 +1,23 @@
+{% set eyebrow = fields.eyebrow|default('The person behind the website') %}
+{% set heading = fields.heading|default('Hi, I’m Barry.') %}
+{% set intro = fields.intro|default('I’m an independent web designer and developer based in Oswestry, combining over 10 years of development experience with conversion optimisation.') %}
+{% set statement = fields.statement|default('Good design gets attention. Good development makes it work.') %}
+<section data-component="editorial-home-about" class="mx-auto max-w-[1200px] px-6 py-20 lg:px-[72px] lg:py-28" aria-labelledby="editorial-about-title">
+<style>
+[data-component="editorial-home-about"] .bt-about-shell{border-top:1px solid #c9c9c5;border-bottom:1px solid #c9c9c5;padding:clamp(2.5rem,6vw,6rem) 0}
+[data-component="editorial-home-about"] .bt-about-heading{font-size:clamp(4.2rem,11vw,10rem);font-weight:800;line-height:.85;letter-spacing:-.085em;max-width:950px;margin:1.5rem 0 3.5rem}
+[data-component="editorial-home-about"] .bt-about-statement{font-size:clamp(1.9rem,4.4vw,4rem);line-height:1.1;letter-spacing:-.05em;font-weight:700;max-width:700px}
+[data-component="editorial-home-about"] .bt-about-copy{max-width:420px}
+[data-component="editorial-home-about"] .bt-about-link{display:inline-flex;gap:.8rem;align-items:center;border-bottom:2px solid currentColor;padding-bottom:.45rem;font-weight:700;margin-top:1.5rem}
+</style>
+<div class="bt-about-shell">
+  <p class="body-14 uppercase tracking-[.12em] text-ink-600">{{ eyebrow|e }}</p>
+  <h2 id="editorial-about-title" class="bt-about-heading">{{ heading|e }}</h2>
+  <div class="grid gap-10 lg:grid-cols-[1.2fr_.8fr] lg:gap-20">
+    <p class="bt-about-statement">{{ statement|e }}</p>
+    <div class="bt-about-copy"><p class="body-18 text-ink-600">{{ intro|e }}</p>
+      {% if fields.cta.url %}<a class="bt-about-link body-16" href="{{ fields.cta.url|e('html_attr') }}">{{ fields.cta.title|e }} <span aria-hidden="true">↗</span></a>{% endif %}
+    </div>
+  </div>
+</div>
+</section>

@@ -1,0 +1,47 @@
+{
+  "key": "group_bt26_editorial_home_about",
+  "title": "Editorial Homepage About",
+  "fields": [
+    {
+      "key": "field_bt26_editorial_home_about_eyebrow",
+      "label": "Eyebrow",
+      "name": "eyebrow",
+      "type": "text"
+    },
+    {
+      "key": "field_bt26_editorial_home_about_heading",
+      "label": "Heading",
+      "name": "heading",
+      "type": "text"
+    },
+    {
+      "key": "field_bt26_editorial_home_about_intro",
+      "label": "Intro",
+      "name": "intro",
+      "type": "textarea"
+    },
+    {
+      "key": "field_bt26_editorial_home_about_statement",
+      "label": "Statement",
+      "name": "statement",
+      "type": "textarea"
+    },
+    {
+      "key": "field_bt26_editorial_home_about_cta",
+      "label": "Cta",
+      "name": "cta",
+      "type": "link",
+      "return_format": "array"
+    }
+  ],
+  "location": [
+    [
+      {
+        "param": "block",
+        "operator": "==",
+        "value": "acf/editorial-home-about"
+      }
+    ]
+  ],
+  "active": true
+}

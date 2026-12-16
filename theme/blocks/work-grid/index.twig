@@ -12,6 +12,15 @@
 {% set categories = get_terms({ 'taxonomy': 'project_category', 'hide_empty': true }) %}
 {% set projects = get_posts({ 'post_type': 'project', 'posts_per_page': project_limit, 'orderby': 'date', 'order': 'DESC' }) %}
 
+{% if is_front_page() %}
+<style>
+[data-component="work-grid"]{padding-top:clamp(5rem,9vw,9rem);padding-bottom:clamp(5rem,9vw,9rem)}
+[data-component="work-grid"] [data-component="section-header"] h2{font-size:clamp(3.3rem,8vw,7.5rem);line-height:.98;letter-spacing:-.065em;font-weight:750}
+[data-component="work-grid"] [data-component="section-header"]{align-items:end;margin-bottom:3.5rem}
+[data-component="work-grid"] [data-component="work-card"] img{filter:none;transition:transform .5s ease}
+[data-component="work-grid"] [data-component="work-card"]:hover img{transform:scale(1.025)}
+</style>
+{% endif %}
 <section class="mx-auto max-w-[1200px] px-6 py-8 lg:px-[72px]" data-component="work-grid">
 	<div class="mb-12 flex flex-wrap items-center justify-between gap-4" data-component="section-header">
 		{% if title %}
