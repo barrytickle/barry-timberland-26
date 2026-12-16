@@ -1,0 +1,15 @@
+{
+  "apiVersion": 2,
+  "name": "acf/editorial-home-services",
+  "title": "Editorial Homepage Services",
+  "description": "Editable monochrome editorial homepage section",
+  "category": "content-about",
+  "acf": {
+    "mode": "preview",
+    "renderCallback": "acf_block_render_callback"
+  },
+  "supports": {
+    "align": false,
+    "jsx": false
+  }
+}
