@@ -1,26 +1,40 @@
 {% set services = fields.services %}
-<section class="mx-auto max-w-[1200px] px-6 py-16 lg:px-[72px]" data-component="editorial-home-services">
-  <p class="body-14 mb-5 uppercase tracking-[.12em] text-ink-600">{{ fields.eyebrow|default('Design · Development · Optimisation')|e }}</p>
-  <h2 class="h3 mb-8" style="font-weight:400;">{{ fields.heading|default('How can I help you?')|e }}</h2>
-  <div class="border-t border-ink-300">
-    {% for service in services %}
-      <details class="group border-b border-ink-300" {% if loop.first %}open{% endif %}>
-        <summary class="grid cursor-pointer list-none grid-cols-[2rem_minmax(0,1fr)_2.5rem] items-center gap-4 py-7 marker:content-none md:grid-cols-[2rem_minmax(0,1fr)_auto_2.5rem]">
-          <span class="body-14 text-ink-500">{{ '%02d'|format(loop.index) }}</span>
-          <span class="h5">{{ service.title|e }}</span>
-          <span class="body-14 col-start-2 text-ink-500 md:col-auto">{{ service.price|e }}</span>
-          <span aria-hidden="true" class="grid h-10 w-10 place-items-center rounded-full border border-ink-300 text-xl group-open:rotate-45 transition-transform">+</span>
-        </summary>
-        <div class="grid gap-7 pb-9 md:grid-cols-2 md:items-center md:gap-12">
-          {% if service.image.url %}
-            <img src="{{ service.image.url|e('html_attr') }}" alt="{{ service.image.alt|default('')|e('html_attr') }}" loading="lazy" class="aspect-[16/10] w-full rounded-xl object-cover">
-          {% endif %}
-          <div>
-            <p class="body-18 text-ink-600">{{ service.description|e }}</p>
-            {% if service.link.url %}<a href="{{ service.link.url|e('html_attr') }}" class="body-16 mt-6 inline-block font-semibold underline underline-offset-4">{{ service.link.title|e }} ↗</a>{% endif %}
-          </div>
-        </div>
-      </details>
-    {% endfor %}
-  </div>
+<style>
+.bt-binjan-services{background:#f8f7f2;padding-top:clamp(4rem,7vw,7rem);padding-bottom:clamp(4rem,7vw,7rem)}
+.bt-binjan-services .bt-services-heading{font-size:clamp(2.7rem,5vw,4.7rem);line-height:1.05;letter-spacing:-.055em;font-weight:800}
+.bt-binjan-services .bt-services-grid{display:grid;grid-template-columns:1fr 1fr;gap:clamp(2rem,6vw,6rem);align-items:start}
+.bt-binjan-services .bt-service-item{border-bottom:1px solid #d9d8d1}
+.bt-binjan-services .bt-service-item:first-child{border-top:1px solid #d9d8d1}
+.bt-binjan-services .bt-service-item summary{display:flex;gap:1rem;align-items:center;padding:1.3rem .5rem;cursor:pointer;list-style:none}
+.bt-binjan-services .bt-service-item summary::-webkit-details-marker{display:none}
+.bt-binjan-services .bt-service-item summary:focus-visible{outline:2px solid #287b6c;outline-offset:3px}
+.bt-binjan-services .bt-service-number{display:grid;place-items:center;flex-shrink:0;width:3rem;height:3rem;border-radius:50%;background:#287b6c;color:white;font-weight:700}
+.bt-binjan-services .bt-service-item:nth-child(2) .bt-service-number{background:#edb947;color:#182f32}
+.bt-binjan-services .bt-service-item:nth-child(3) .bt-service-number{background:#e97a55}
+.bt-binjan-services .bt-service-item:nth-child(4) .bt-service-number{background:#1b3b3f}
+.bt-binjan-services .bt-service-item summary strong{font-size:clamp(1.05rem,1.6vw,1.4rem);flex:1}
+.bt-binjan-services .bt-service-price{font-size:.8rem;color:#566466}
+.bt-binjan-services .bt-service-detail{padding:0 1rem 1.5rem 4.5rem}
+.bt-binjan-services .bt-service-detail img{width:100%;max-height:180px;object-fit:cover;border-radius:12px;margin-bottom:1rem}
+.bt-binjan-services .bt-service-detail a{font-weight:700;text-decoration:underline;text-underline-offset:4px}
+@media(max-width:767px){.bt-binjan-services .bt-services-grid{grid-template-columns:1fr}.bt-binjan-services .bt-service-detail{padding-left:1rem}}
+</style>
+<section class="bt-binjan-services" data-component="editorial-home-services">
+<div class="mx-auto max-w-[1200px] px-6 lg:px-[72px]">
+<p class="body-14 uppercase tracking-[.12em] text-ink-600 mb-5">{{ fields.eyebrow|default('Design · Development · Optimisation')|e }}</p>
+<div class="bt-services-grid">
+<div><h2 class="bt-services-heading mb-6">{{ fields.heading|default('How can I help you?')|e }}</h2><p class="body-18 text-ink-600">Whether you're starting from scratch or improving what you already have, I'll help you find a practical way forward.</p></div>
+<div>
+{% for service in services %}
+<details class="bt-service-item" {% if loop.first %}open{% endif %}>
+<summary><span class="bt-service-number" aria-hidden="true">{{ '%02d'|format(loop.index) }}</span><strong>{{ service.title|e }}</strong><span class="bt-service-price">{{ service.price|e }}</span><span aria-hidden="true">+</span></summary>
+<div class="bt-service-detail">
+{% if service.image.url %}<img src="{{ service.image.url|e('html_attr') }}" alt="{{ service.image.alt|default('')|e('html_attr') }}" loading="lazy">{% endif %}
+<p class="body-16 text-ink-600 mb-4">{{ service.description|e }}</p>
+{% if service.link.url %}<a href="{{ service.link.url|e('html_attr') }}">{{ service.link.title|e }} ↗</a>{% endif %}
+</div></details>
+{% endfor %}
+</div>
+</div>
+</div>
 </section>
