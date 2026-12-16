@@ -1,21 +1,13 @@
 {% set services = fields.services %}
-<style>
-[data-component="editorial-home-services"]{background:#f4f3ef}
-[data-component="editorial-home-services"] .bt-services-title{font-size:clamp(3.1rem,7.8vw,7.4rem);font-weight:750;line-height:.98;letter-spacing:-.065em;max-width:950px}
-[data-component="editorial-home-services"] .bt-service-row summary{transition:padding .25s ease}
-[data-component="editorial-home-services"] .bt-service-row summary:hover{padding-left:1rem}
-[data-component="editorial-home-services"] .bt-service-row summary:focus-visible{outline:2px solid currentColor;outline-offset:4px}
-[data-component="editorial-home-services"] .bt-service-name{font-size:clamp(1.35rem,2.7vw,2.3rem);font-weight:650;line-height:1.15;letter-spacing:-.035em}
-</style>
-<section class="mx-auto max-w-[1200px] px-6 py-20 lg:px-[72px] lg:py-28" data-component="editorial-home-services">
+<section class="mx-auto max-w-[1200px] px-6 py-16 lg:px-[72px]" data-component="editorial-home-services">
   <p class="body-14 mb-5 uppercase tracking-[.12em] text-ink-600">{{ fields.eyebrow|default('Design · Development · Optimisation')|e }}</p>
-  <h2 class="bt-services-title mb-12">{{ fields.heading|default('How can I help you?')|e }}</h2>
+  <h2 class="h3 mb-8" style="font-weight:400;">{{ fields.heading|default('How can I help you?')|e }}</h2>
   <div class="border-t border-ink-300">
     {% for service in services %}
-      <details class="bt-service-row group border-b border-ink-300" {% if loop.first %}open{% endif %}>
+      <details class="group border-b border-ink-300" {% if loop.first %}open{% endif %}>
         <summary class="grid cursor-pointer list-none grid-cols-[2rem_minmax(0,1fr)_2.5rem] items-center gap-4 py-7 marker:content-none md:grid-cols-[2rem_minmax(0,1fr)_auto_2.5rem]">
           <span class="body-14 text-ink-500">{{ '%02d'|format(loop.index) }}</span>
-          <span class="bt-service-name">{{ service.title|e }}</span>
+          <span class="h5">{{ service.title|e }}</span>
           <span class="body-14 col-start-2 text-ink-500 md:col-auto">{{ service.price|e }}</span>
           <span aria-hidden="true" class="grid h-10 w-10 place-items-center rounded-full border border-ink-300 text-xl group-open:rotate-45 transition-transform">+</span>
         </summary>
